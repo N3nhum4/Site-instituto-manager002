@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Kids</title>
+    <link rel="shortcut icon" href="../favicons/home.png" type="image/png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../favicons/home.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #ffffff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .image-section {
+            width: 100%;
+            display: block;
+            line-height: 0;
+            position: relative; /* Adiciona posicionamento relativo para z-index */
+        }
+        
+        .image-section img {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin: 0;
+            padding: 0;
+            border: 0;
+            vertical-align: top;
+        }
+        
+        /* Ajuste para sobreposição da imagem 1 sobre a 2 */
+        .image-section:nth-child(1) {
+            z-index: 3; /* Garante que fique por cima da 2 */
+            margin-bottom: -30px; /* Valor de sobreposição, mais um pouco */
+            cursor: pointer; /* Indica que é clicável */
+        }
+
+        /* Ajuste para sobreposição da imagem 2 sobre a próxima */
+        .image-section:nth-child(2) {
+            z-index: 2; /* Garante que fique por cima */
+            margin-bottom: -28px; /* Valor de sobreposição */
+        }
+        
+        /* Ajuste para o carrossel */
+        .image-section:nth-child(3) {
+            z-index: 3; /* Garante posicionamento correto */
+            position: relative;
+        }
+        
+        /* Ajuste para sobreposição da imagem 5 sobre a 4 */
+        .image-section:nth-child(5) {
+            z-index: 5; /* Garante que fique por cima da 4 */
+            position: relative;
+            margin-top: -20px; /* Valor de sobreposição, mais um pouco */
+        }
+        
+        .image-section:nth-child(3) {
+            position: relative;
+            overflow: hidden; /* Garante que os elementos animados não vazem */
+        }
+        
+        .info-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3vw;
+            background: rgba(10, 25, 47, 0.85);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            color: white;
+            font-family: 'Raleway', sans-serif;
+            opacity: 0;
+            animation: fadeInOverlay 1s ease-out 0.5s forwards;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeInOverlay {
+            to { opacity: 1; }
+        }
+
+        .overlay-content {
+            max-width: 900px;
+            width: 100%;
+            text-align: left;
+            animation: slideInUp 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94) 0.8s forwards;
+            transform: translateY(50px);
+            opacity: 0;
+        }
+
+        @keyframes slideInUp {
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .program-title {
+            font-size: clamp(2.5rem, 5vw, 3.5rem);
+            font-weight: 900;
+            color: #FF5E01;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 1.5rem;
+            text-shadow: 0 0 10px rgba(255, 94, 1, 0.3);
+        }
+
+        .program-subtitle {
+            font-size: clamp(1.2rem, 2vw, 1.5rem);
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 1rem;
+        }
+
+        .program-text {
+            font-size: clamp(1rem, 1.5vw, 1.1rem);
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            margin-bottom: 1.5rem;
+        }
+
+        .program-text ul {
+            list-style-position: inside;
+            padding-left: 1rem;
+        }
+
+        .program-text li {
+            margin-bottom: 1rem;
+        }
+
+        /* Estilos para a seção de apresentação do programa */
+        .program-presentation {
+            background-color: #ffffff;
+            padding: 60px 0;
+            position: relative;
+            z-index: 2;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border-radius: 0;
+            margin: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .program-presentation::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(135deg, rgba(13, 155, 247, 0.1), rgba(255, 94, 1, 0.05));
+            border-radius: 50%;
+            transform: translate(100px, -150px);
+            z-index: -1;
+        }
+
+        .program-presentation::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 250px;
+            height: 250px;
+            background: linear-gradient(135deg, rgba(255, 94, 1, 0.05), rgba(13, 155, 247, 0.1));
+            border-radius: 50%;
+            transform: translate(-100px, 100px);
+            z-index: -1;
+        }
+
+        .program-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            position: relative;
+        }
+
+        .program-title {
+            font-family: 'Raleway', sans-serif;
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #0D9BF7;
+            margin-bottom: 15px;
+            text-align: center;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .program-tagline {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: #FF5E01;
+            text-align: center;
+            margin-bottom: 40px;
+            font-style: italic;
+        }
+
+        .program-description {
+            margin-bottom: 40px;
+        }
+
+        .program-description p {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .program-features h3 {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #0D9BF7;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .program-features ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .program-features li {
+            font-family: 'Raleway', sans-serif;
+            font-size: 1.1rem;
+            color: #333;
+            padding: 15px 20px;
+            background-color: #f9f9f9;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            align-items: center;
+        }
+
+        .program-features li:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        .feature-icon {
+            font-size: 1.5rem;
+            margin-right: 15px;
+            display: inline-block;
+        }
+
+        /* Responsividade */
+        @media (max-width: 768px) {
+            .program-presentation {
+                padding: 40px 0;
+                margin: 0;
+                width: 100%;
+            }
+
+            .program-content {
+                padding: 0 20px;
+            }
+
+            .program-title {
+                font-size: 2rem;
+            }
+
+            .program-tagline {
+                font-size: 1.2rem;
+                margin-bottom: 30px;
+            }
+
+            .program-features ul {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-section"><img src="../novas imagens/manager kids.png" alt="Seção 1"></div>
+        <div class="image-section"><img src="2.png" alt="Seção 2"></div>
+        <div class="program-presentation">
+            <div class="program-content">
+                <h2 class="program-title">ESCOLA CRIATIVA - Manager Kids For Google</h2>
+                <p class="program-tagline">A educação do futuro começa agora.</p>
+                <div class="program-description">
+                    <p>O Programa Manager Kids for Education é uma iniciativa inovadora que busca transformar a aprendizagem por meio da tecnologia do Google. O programa une temáticas que vão desde a emoção e o empreendedorismo até a tecnologia. Criado para pequenos exploradores, nosso programa é uma jornada de descobertas e aprendizado verdadeiramente enriquecedora.</p>
+                    <p>Nossa metodologia é lúdica, prática e inovadora, fazendo com que as crianças aprendam fazendo. Isso significa que, além de absorverem conceitos essenciais de forma divertida, elas têm a oportunidade de criar projetos práticos e relevantes, aplicando os conhecimentos adquiridos e desenvolvendo soluções criativas. Preparamos um ambiente onde a curiosidade e a colaboração florescem, capacitando os pequenos para os desafios e as oportunidades de um mundo em constante transformação.</p>
+                </div>
+                <div class="program-features">
+                    <h3>Nossos diferenciais:</h3>
+                    <ul>
+                        <li><span class="feature-icon">✨</span> Aprendizagem lúdica e divertida</li>
+                        <li><span class="feature-icon">🔍</span> Aprendizagem baseada em projetos</li>
+                        <li><span class="feature-icon">🌐</span> Colaboração avançada com ferramentas Google</li>
+                        <li><span class="feature-icon">🧩</span> Integração curricular profunda e transdisciplinar</li>
+                        <li><span class="feature-icon">🚀</span> Desenvolvimento de habilidades para o século XXI</li>
+                        <li><span class="feature-icon">📊</span> Avaliação formativa contínua</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="image-section"><img src="5.png" alt="Seção 5"></div>
+        <div class="image-section"><img src="6.png" alt="Seção 6"></div>
+    </div>
+    <script>
+        // Navegação de retorno à Home ao clicar na imagem 1
+        document.addEventListener('DOMContentLoaded', function() {
+            const firstImage = document.querySelector('.image-section:nth-child(1)');
+            if (firstImage) {
+                firstImage.addEventListener('click', function() {
+                    window.location.href = '/index.html';
+                });
+            }
+        });
+    </script>
+</body>
+</html>
